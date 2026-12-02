@@ -6,6 +6,13 @@ Start with the [quickstart](guide/quickstart.md) to generate a catalogue, or go 
 
 [GitHub repository](https://github.com/JiaHeak/SIMBA-gas-emission/tree/develop)
 
+## Workflow
+
+```{include} ../README.md
+:start-after: <!-- workflow-diagram-start -->
+:end-before: <!-- workflow-diagram-end -->
+```
+
 ```{toctree}
 :caption: Getting started
 :hidden:
