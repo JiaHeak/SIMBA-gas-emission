@@ -2,6 +2,7 @@
 
 **One SIMBA halo · Multiple emission lines · One reusable particle catalogue**
 
+<!-- workflow-diagram-start -->
 ```mermaid
 flowchart TD
     A["SIMBA snapshot + matching Octavius catalogue"] --> B["Select halo CGM gas and convert units"]
@@ -32,6 +33,7 @@ flowchart TD
         L4["Analysis output"]:::result
     end
 ```
+<!-- workflow-diagram-end -->
 
 ## Documentation
 
