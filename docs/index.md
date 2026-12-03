@@ -34,6 +34,7 @@ guide/limitations
 :caption: Examples
 :hidden:
 
+examples/v3-demo
 examples/analysis
 Reader notebook walkthrough <examples/reader>
 examples/tracking
