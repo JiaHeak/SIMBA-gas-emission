@@ -6,6 +6,9 @@ Start with the [quickstart](guide/quickstart.md) to generate a catalogue, or go 
 
 [GitHub repository](https://github.com/JiaHeak/SIMBA-gas-emission/tree/develop)
 
+For an overview of the interactive objects, methods, and units, see the
+[v3 API dictionary](reference/v3-api.md).
+
 ## Workflow
 
 ```{include} ../README.md
@@ -28,6 +31,13 @@ guide/configuration
 guide/cloudy
 guide/output
 guide/limitations
+```
+
+```{toctree}
+:caption: API reference
+:hidden:
+
+reference/v3-api
 ```
 
 ```{toctree}
