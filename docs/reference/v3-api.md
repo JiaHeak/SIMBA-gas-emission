@@ -10,34 +10,24 @@ methods are newer than the code currently published on GitHub's `develop`
 branch. Check that your checkout provides the named API before using it.
 ```
 
-## Choose an object
+## Objects
 
-| Task | Object |
-| --- | --- |
-| Discover snapshots in a simulation | [Simulation](#simulation) |
-| Read original particle fields | [Snapshot / RawSnapshot](#snapshot-rawsnapshot) |
-| Keep a particle selection aligned across readers | [ParticleSet](#particleset) |
-| Analyse saved per-particle emission | [ParticleEmissionCatalogue](#particleemissioncatalogue) |
-| Describe an instrument | [Telescope](#telescope) |
-| Render a mock observation | [Observation](#observation) |
-| Analyse or save an observed spectral cube | [SpectralCube](#spectralcube) |
-| Register snapshots for gas-ID tracking | [TrackSnapshots](#tracksnapshots) |
-| Inspect particle matches and histories | [ParticleTracks](#particletracks) |
-| Access fields at a tracked epoch | [TrackedFields](#trackedfields) |
-| Read existing PPP/PPV HDF5 cubes | [DataCube](#datacube) |
+Select an object to expand its creation signature, methods, and attributes.
+Each section can be opened and closed independently.
 
-## Simulation
+````{dropdown} Simulation
+:name: simulation
 
 Discover snapshots and associated catalogue paths without loading particle
 fields during discovery.
 
-### Create
+**Create**
 
 ```python
 Simulation(path, simulation_type="SIMBA", catalogue_dir=None, unit_inputs=None)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
@@ -45,7 +35,7 @@ Simulation(path, simulation_type="SIMBA", catalogue_dir=None, unit_inputs=None)
 | `catalogue_path(number)` | Matching Octavius file path |
 | `track_snapshots(numbers=None)` | `TrackSnapshots` collection |
 
-### Properties
+**Properties**
 
 | Property | Meaning / units |
 | --- | --- |
@@ -53,29 +43,29 @@ Simulation(path, simulation_type="SIMBA", catalogue_dir=None, unit_inputs=None)
 | `snapshot_times` | Epoch metadata, including cosmic age in Gyr |
 | `cosmology` | Simulation cosmology |
 | `box_size` | Box side length in **comoving kpc** |
+````
 
-(snapshot-rawsnapshot)=
-
-## Snapshot / RawSnapshot
+````{dropdown} Snapshot / RawSnapshot
+:name: snapshot-rawsnapshot
 
 `Snapshot` and `RawSnapshot` name the same class. Use it to read original
 SIMBA particle fields.
 
-### Create / open
+**Create / open**
 
 ```python
 Snapshot(filename, unit_inputs=None)
 read_RawSnapshot(filename, ...)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
 | `read_gas_fields(rows, fields=..., ...)` | Physical gas arrays by field name |
 | `conversion_factors(to_physical=True, to_units=True)` | Conversion factors |
 
-### Attributes and properties
+**Attributes and properties**
 
 | Group | Names / units |
 | --- | --- |
@@ -83,41 +73,45 @@ read_RawSnapshot(filename, ...)
 | Epoch | `redshift`, `scale_factor`, `hubble_param`, `cosmology`, `cosmic_time` (**Gyr**) |
 | Box and conversions | `box_size_kpc` (**physical kpc**), `unit_inputs`, `unit_factors` |
 
-### Particle accessors
+**Particle accessors**
 
 Use `snap.gas`, `snap.stars`, `snap.dark_matter`, or `snap.black_holes`.
 Each provides `get_fields(fields, rows=None)` to read **raw HDF5 arrays**.
 The convenience property `snap.gas.temperature` reads temperatures for all gas
 particles in **K**.
+````
 
-## ParticleSet
+````{dropdown} ParticleSet
+:name: particleset
 
 Keep an ordered gas selection linked to snapshot and emission readers.
 
-### Create
+**Create**
 
 ```python
 ParticleSet(raw_snap_rows, particle_ids, snap=None, emissioncat=None)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
 | `with_sources(snap=None, emissioncat=None)` | New selection bound to readers |
 | `get_quantity(name, line=None, to_unit=None, ...)` | Array aligned with the selection |
 
-### Quantities and attributes
+**Quantities and attributes**
 
 - Supported quantity names: `"InternalEnergy"`, `"Temperature"`, `"Luminosity"`.
 - Selection attributes: `raw_snap_rows`, `particle_ids`.
+````
 
-## ParticleEmissionCatalogue
+````{dropdown} ParticleEmissionCatalogue
+:name: particleemissioncatalogue
 
 Read saved per-particle emission and prepare maps, spectra, profiles, and
 line-ratio products.
 
-### Open
+**Open**
 
 ```python
 read_EmissionCatalogue(filename, verbose=False)
@@ -125,7 +119,7 @@ read_EmissionCatalogue(filename, verbose=False)
 ParticleEmissionCatalogue(filename, ...)
 ```
 
-### Inspection and analysis methods
+**Inspection and analysis methods**
 
 | Method | Result |
 | --- | --- |
@@ -139,7 +133,7 @@ ParticleEmissionCatalogue(filename, ...)
 | `make_line_ratio(profile, numerator=..., denominator=..., ...)` | Radial luminosity ratio |
 | `make_line_ratio_map(numerator_map, denominator_map, ...)` | Pixel luminosity ratio |
 
-### Plotting methods
+**Plotting methods**
 
 Prepare a product with a `make_*` method, then pass it to its plotting method.
 
@@ -152,7 +146,7 @@ Prepare a product with a `make_*` method, then pass it to its plotting method.
 
 Public methods accept `verbose=True` for unit reporting.
 
-### Fields
+**Fields**
 
 | Group | Field names |
 | --- | --- |
@@ -161,7 +155,7 @@ Public methods accept `verbose=True` for unit reporting.
 | Line emission | `luminosity_erg_s`, `volume_emissivity_erg_s_cm3` |
 | Snapshot-backed aliases | `temperature`, `density` |
 
-### Attributes
+**Attributes**
 
 | Group | Names |
 | --- | --- |
@@ -169,18 +163,20 @@ Public methods accept `verbose=True` for unit reporting.
 | Provenance | `metadata`, `provenance`, `table_metadata`, `parameters_yaml` |
 | Reference frame | `center_kpc`, `halo_center_kpc`, `bulk_velocity_kms`, `halo_bulk_velocity_kms` |
 | Domain | `box_size_kpc`, `periodic` |
+````
 
-## Telescope
+````{dropdown} Telescope
+:name: telescope
 
 Describe an instrument independently of its observing target.
 
-### Create
+**Create**
 
 ```python
 Telescope(name, aperture_diameter, spectral_resolution, pixel_scale, ...)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
@@ -189,7 +185,7 @@ Telescope(name, aperture_diameter, spectral_resolution, pixel_scale, ...)
 | `spectral_fwhm(wavelength_angstrom)` | Line-spread-function FWHM in **Å** |
 | `spectral_sigma(wavelength_angstrom)` | Gaussian line-spread-function sigma in **Å** |
 
-### Attributes and properties
+**Attributes and properties**
 
 | Name | Meaning / units |
 | --- | --- |
@@ -204,26 +200,28 @@ Telescope(name, aperture_diameter, spectral_resolution, pixel_scale, ...)
 | `dark_current` | **electron/s/pixel** |
 | `collecting_area_m2` | Geometric collecting area in **m²** |
 | `velocity_fwhm_kms` | Instrumental velocity FWHM in **km/s** |
+````
 
-## Observation
+````{dropdown} Observation
+:name: observation
 
 Project saved emission into observed flux-density cubes, using the default
 SIMBA cosmology.
 
-### Create
+**Create**
 
 ```python
 Observation(telescope, shape_px=..., velocity_edges_kms=..., ...)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
 | `describe()` | Observing settings |
 | `observe(catalogue, lines=..., rest_wavelengths=..., selection=..., ...)` | `SpectralCube` |
 
-### Options and current limits
+**Options and current limits**
 
 | Group | Options |
 | --- | --- |
@@ -233,12 +231,14 @@ Observation(telescope, shape_px=..., velocity_edges_kms=..., ...)
 | Thermal line width | `thermal_broadening`; also supply `snapshot=` and `atomic_masses_amu=` to `observe()` |
 
 **Noise is currently disabled.** Detector-count factors are recorded in metadata.
+````
 
-## SpectralCube
+````{dropdown} SpectralCube
+:name: spectralcube
 
 Hold observed flux density in **`(channel, y, x)`** order.
 
-### Create / open
+**Create / open**
 
 Normally returned by `Observation.observe()`. To construct or reopen a cube:
 
@@ -247,7 +247,7 @@ SpectralCube(windows, metadata)
 read_SpectralCube(filename)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
@@ -258,7 +258,7 @@ read_SpectralCube(filename)
 | `save_fits(filename, overwrite=False)` | Saved FITS path |
 | `SpectralCube.read_fits(filename)` | Restored cube |
 
-### Attributes and properties
+**Attributes and properties**
 
 | Name | Meaning / units |
 | --- | --- |
@@ -273,12 +273,14 @@ read_SpectralCube(filename)
 
 Select **`cube[line]` before array analysis** for multi-line results.
 FITS input/output uses explicit axes; celestial WCS is deferred.
+````
 
-## TrackSnapshots
+````{dropdown} TrackSnapshots
+:name: tracksnapshots
 
 Register complete, single-file snapshots and match gas IDs backward in time.
 
-### Create
+**Create**
 
 ```python
 read_RawSnapshots(files, unit_inputs=None)
@@ -286,25 +288,27 @@ read_RawSnapshots(files, unit_inputs=None)
 TrackSnapshots(files, ...)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
 | `track_backward(selected_rows=..., current_snapshot=..., target_snapshots=..., ...)` | `ParticleTracks` |
 | `clear_cache()` | Release gas-ID lookup arrays |
 
-### Attributes and scope
+**Attributes and scope**
 
 - `files`: registered snapshot paths.
 - Tracking currently supports **`ptype="gas"`**.
 - Pass `expected_particle_ids=` to verify the starting selection.
+````
 
-## ParticleTracks
+````{dropdown} ParticleTracks
+:name: particletracks
 
 Returned by `TrackSnapshots.track_backward()`. Arrays follow the original
 selected-particle order.
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
@@ -312,7 +316,7 @@ selected-particle order.
 | `get_fields(snapshot=..., fields=..., ...)` | `TrackedFields` |
 | `plot_history(los_axis="z", center_kpc=None, n_samples=None, seed=None, ...)` | Comoving position-history axes |
 
-### Attributes
+**Attributes**
 
 | Name | Meaning |
 | --- | --- |
@@ -320,8 +324,10 @@ selected-particle order.
 | `current_snapshot` | Starting snapshot |
 | `rows[snapshot]` | Matched snapshot rows; **`-1` means no match** |
 | `found[snapshot]` | Flags indicating which particles were found |
+````
 
-## TrackedFields
+````{dropdown} TrackedFields
+:name: trackedfields
 
 Returned by `ParticleTracks.get_fields()`. This is a data container with
 **no analysis methods**.
@@ -331,13 +337,15 @@ Returned by `ParticleTracks.get_fields()`. This is a data container with
 | `values` | Field name → masked array |
 | `found` | Boolean flags indicating matched particles |
 | `snapshot` | Snapshot path |
+````
 
-## DataCube
+````{dropdown} DataCube
+:name: datacube
 
 Read the existing **PPP/PPV HDF5 cube schema**. Use
 [SpectralCube](#spectralcube) for the observed cubes returned by `Observation`.
 
-### Open
+**Open**
 
 ```python
 read_DataCube(filename)
@@ -345,7 +353,7 @@ read_DataCube(filename)
 DataCube(filename)
 ```
 
-### Methods
+**Methods**
 
 | Method | Result |
 | --- | --- |
@@ -357,7 +365,8 @@ DataCube(filename)
 | `plot_radial_profile(lines=None, bins=20, ...)` | Figure and axes |
 | `plot(cube_type=None, lines=None, ...)` | Cube projection plots |
 
-### Fields and attributes
+**Fields and attributes**
 
 - Fields: `"emission"`, `"luminosity"`, as available in the file.
 - Attributes: `cube_type`, `axis_order`, `shape`, `line_labels`, `metadata`.
+````
