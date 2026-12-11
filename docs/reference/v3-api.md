@@ -54,6 +54,8 @@ Simulation(path, simulation_type="SIMBA", catalogue_dir=None, unit_inputs=None)
 | `cosmology` | Simulation cosmology |
 | `box_size` | Box side length in **comoving kpc** |
 
+(snapshot-rawsnapshot)=
+
 ## Snapshot / RawSnapshot
 
 `Snapshot` and `RawSnapshot` name the same class. Use it to read original
