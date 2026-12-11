@@ -6,7 +6,7 @@ runpy.run_path(str(Path(__file__).with_name('render_notebook.py')), run_name='__
 project = 'SIMBA CGM line-emission pipeline'
 author = 'Tang Jia Heak'
 
-extensions = ['myst_parser', 'sphinxcontrib.mermaid']
+extensions = ['myst_parser', 'sphinxcontrib.mermaid', 'sphinx_design']
 root_doc = 'index'
 exclude_patterns = ['_build', '_generated']
 nitpicky = True
